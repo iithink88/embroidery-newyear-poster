@@ -1,0 +1,49 @@
+刺绣风新年文化海报技能（embroidery-newyear-poster）· 安装说明
+================================================================
+
+一、安装（二选一）
+1. 解压 embroidery-newyear-poster.zip，把里面的 embroidery-newyear-poster 文件夹放到用户级技能目录：
+   Windows :  %USERPROFILE%\.workbuddy\skills\embroidery-newyear-poster
+   macOS   :  ~/.workbuddy/skills/embroidery-newyear-poster
+   放好后重开一个会话（或刷新技能列表）即生效。
+2. 也可以直接把文件夹拖进 WorkBuddy，按提示“安装技能”。
+
+二、依赖
+- Python 3.9+（只生成提示词时仅用标准库）
+- Pillow（可选，用于生成提示词分享卡片 PNG）：pip install pillow
+- 出海报成图用 WorkBuddy 自带的出图工具（ImageGen），不需要任何 API Key
+- 卡片渲染需要系统中文字体：Windows 微软雅黑 / macOS 苹方 / Linux Noto CJK
+
+三、怎么用
+对话里直接说：
+  「用刺绣海报技能做一张 岁岁平安」
+  「刺绣风新年海报：花开富贵，只要提示词」
+  「刺绣新年文化海报：竹报平安，年份 2028」
+技能会：命中词库 -> 生成五段式提示词（txt / md / 卡片 png）-> 调 ImageGen 出 9:16 海报 -> 验收交付。
+内置 18 个吉祥词：年年有余、喜上眉梢、事事如意、岁岁平安、竹报平安、花开富贵、松鹤延年、榴开百子、紫气东来、百年好合、金玉满堂、锦绣前程、大吉大利、马到成功、五谷丰登、万事如意、恭喜发财、学习进步。
+词库之外的词也能做：技能会先给谐音/象征推导线索，再按公式现场写新词。
+
+四、命令行（想手动跑时）
+  cd %USERPROFILE%\.workbuddy\skills\embroidery-newyear-poster\scripts
+  python build_prompt.py --list
+  python build_prompt.py --word 岁岁平安 --out D:\海报 --card
+  python build_prompt.py --word 平安喜乐 --hint        （词库未命中时给推导线索）
+  python build_prompt.py --from-json custom.json --out D:\海报 --card
+  python build_prompt.py --all D:\海报\全部 --card
+  python make_share_copy.py --out D:\分享             （再打一份脱敏分享包）
+
+五、文件夹里有什么
+  SKILL.md                 技能入口说明（工作流程、固定段、验收清单）
+  README.md                详细使用说明、词库表、加词方法、出图故障排查
+  references\formula.md    五段提示词公式拆解、金线机关表、配色表
+  references\homophones.md 谐音/象征物象对照、已用底色
+  references\examples.md   三张参考海报的完整提示词与共同骨架
+  scripts\build_prompt.py  提示词生成主程序
+  scripts\idioms_data.py   词库 + 谐音推导表
+  scripts\make_card.py     提示词分享卡片渲染
+  scripts\make_share_copy.py 脱敏分享包生成器
+  assets\style-ref\       参考海报与参考卡片原图（风格锚点）
+
+六、说明
+- 提示词、卡片、脚本可自由使用与修改；参考海报图仅作风格示例。
+- 若生成图质感变“数码插画”，可把 assets\style-ref 里一张图作为风格参考一并提交，并注明“只借鉴质感与留白”。
